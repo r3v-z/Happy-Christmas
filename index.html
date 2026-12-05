@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffd6ec 0%, #ffb3d9 35%, #ff8fc7 70%, #ff7ab8 100%);
+    display: flex; align-items: center; justify-content: center;
+    height: 100vh;
+  }
+  canvas#snow {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  .scene { position: relative; z-index: 2; text-align: center; }
+
+  /* ---------- Gift box ---------- */
+  .box-wrap { cursor: pointer; display: inline-block; }
+  #openMsg {
+    font-size: 34px; font-weight: 800; color: #fff;
+    text-shadow: 0 2px 12px rgba(255,0,120,.5);
+    letter-spacing: 1px; margin-bottom: 18px;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.06); opacity: .85; }
+  }
+  #box {
+    position: relative; width: 260px; height: 230px; margin: 0 auto;
+    transition: opacity .5s;
+  }
+  .lid {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 260px; height: 70px; background: linear-gradient(#ff4fa0, #ff2f86);
+    border-radius: 12px; z-index: 3;
+    box-shadow: 0 4px 10px rgba(0,0,0,.2);
+  }
+  .lid .ribbon-v {
+    position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 38px; background: #ffd54d; border-radius: 4px;
+  }
+  .bodybox {
+    position: absolute; top: 65px; left: 50%; transform: translateX(-50%);
+    width: 220px; height: 150px; background: linear-gradient(#ff5ca8, #e02474);
+    border-radius: 6px; z-index: 2;
+  }
+  .bodybox .ribbon-h {
+    position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 40px; background: #ffd54d;
+  }
+  .bow {
+    position: absolute; top: 45px; left: 50%; transform: translateX(-50%);
+    z-index: 4;
+  }
+  .bow::before, .bow::after {
+    content: ''; position: absolute; top: 0; width: 46px; height: 46px;
+    background: #ffd54d; border-radius: 50% 50% 50% 0;
+  }
+  .bow::before { left: -48px; transform: rotate(-40deg); }
+  .bow::after { left: 2px; transform: rotate(140deg); }
+  .bow-center {
+    position: absolute; top: 12px; left: -12px; width: 26px; height: 26px;
+    background: #ffd54d; border-radius: 50%;
+  }
+
+  /* ---------- Tree (hidden until opened) ---------- */
+  #treeArea { display: none; }
+  #rainbowTitle {
+    font-size: 56px; font-weight: 900;
+    background: linear-gradient(90deg, #ff0000, #ff9900, #ffd700, #33cc33, #3399ff, #9933ff);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 3px 8px rgba(255,255,255,.7));
+    text-shadow: none; margin-bottom: 4px;
+    animation: pop .6s ease-out;
+  }
+  @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .tree {
+    position: relative; width: 340px; margin: 0 auto;
+    animation: rise .8s ease-out;
+  }
+  @keyframes rise { 0% { transform: translateY(60px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  .star {
+    width: 0; height: 0; margin: 0 auto;
+    border-left: 30px solid transparent; border-right: 30px solid transparent;
+    border-bottom: 55px solid #ffd700;
+    filter: drop-shadow(0 0 12px #ffd700); animation: twinkle 1.5s infinite;
+  }
+  @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
+  .tier {
+    width: 0; height: 0; margin: -8px auto 0;
+    border-left: 90px solid transparent; border-right: 90px solid transparent;
+    border-bottom: 110px solid #2e9e4f;
+  }
+  .tier.mid { border-bottom-color: #278a43; width: 0; height: 0; border-left-width: 120px; border-right-width: 120px; }
+  .tier.bottom { border-bottom-color: #1f7a38; border-left-width: 160px; border-right-width: 160px; }
+  .trunk {
+    width: 50px; height: 45px; background: #8a5a2b; margin: 0 auto; border-radius: 3px;
+  }
+  .base {
+    width: 210px; height: 20px; background: #d9d9d9; border-radius: 6px; margin: 0 auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,.15);
+  }
+
+  /* hanging decorations like socks */
+  .hanger { position: absolute; width: 10px; background: #fff; opacity: .8; }
+  .frame {
+    position: absolute; width: 62px; height: 78px; background: #fff;
+    border: 6px solid #e02474; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,.3);
+    overflow: hidden; transform-origin: top center; animation: sway 3.5s ease-in-out infinite;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame .ph {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 8px; color: #999; text-align: center; padding: 4px;
+  }
+  @keyframes sway {
+    0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); }
+  }
+  .frame.f1 { top: 58px; left: 30px;  animation-delay: 0s; }
+  .frame.f2 { top: 58px; right: 30px; animation-delay: .5s; }
+  .frame.f3 { top: 170px; left: 45px;  animation-delay: 1s; }
+  .frame.f4 { top: 170px; right: 45px; animation-delay: 1.5s; }
+  .hanger.h1 { top: 8px;  left: 70px;  height: 60px; }
+  .hanger.h2 { top: 8px;  right: 70px; height: 60px; }
+  .hanger.h3 { top: 122px; left: 85px;  height: 55px; }
+  .hanger.h4 { top: 122px; right: 85px; height: 55px; }
+
+  .deco { font-size: 34px; position: absolute; animation: twinkle 2s infinite; }
+  .d1 { top: 120px; left: 8px; }
+  .d2 { top: 100px; right: 8px; }
+  .d3 { top: 235px; left: 30px; }
+  .d4 { top: 230px; right: 30px; }
+
+  /* ---------- Confetti ---------- */
+  .confetti {
+    position: fixed; top: -20px; width: 12px; height: 12px; z-index: 5;
+    animation: fall linear forwards; pointer-events: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(115vh) rotate(720deg); }
+  }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div class="scene" id="scene">
+  <div class="box-wrap" id="boxWrap">
+    <div id="openMsg">click to open ✨</div>
+    <div id="box">
+      <div class="bow"><div class="bow-center"></div></div>
+      <div class="lid">
+        <div class="ribbon-v"></div>
+      </div>
+      <div class="bodybox">
+        <div class="ribbon-h"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="treeArea">
+    <div id="rainbowTitle">Merry Christmas</div>
+    <div class="tree">
+      <div class="star"></div>
+      <div class="tier"></div>
+      <div class="tier mid"></div>
+      <div class="tier bottom"></div>
+      <div class="trunk"></div>
+      <div class="base"></div>
+
+      <div class="hanger h1"></div><div class="frame f1"><img src="img1.jpg" alt=""><div class="ph">add img1.jpg</div></div>
+      <div class="hanger h2"></div><div class="frame f2"><img src="img2.jpg" alt=""><div class="ph">add img2.jpg</div></div>
+      <div class="hanger h3"></div><div class="frame f3"><img src="img3.jpg" alt=""><div class="ph">add img3.jpg</div></div>
+      <div class="hanger h4"></div><div class="frame f4"><img src="img4.jpg" alt=""><div class="ph">add img4.jpg</div></div>
+
+      <span class="deco d1">🍪</span>
+      <span class="deco d2">🍭</span>
+      <span class="deco d3">🧑‍🎄</span>
+      <span class="deco d4">🎄</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- Snowfall ----------
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COUNT = 140;
+  for (let i = 0; i < COUNT; i++) {
+    flakes.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 4 + 1.5,
+      s: Math.random() * 2 + .6,
+      drift: Math.random() * 1.5 - .75
+    });
+  }
+  function snow() {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.y += f.s;
+      f.x += f.drift + Math.sin(f.y * .01) * .5;
+      if (f.y > H) { f.y = -10; f.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,.9)';
+      ctx.shadowColor = 'rgba(255,255,255,.8)';
+      ctx.shadowBlur = 8;
+      ctx.fill();
+    }
+    requestAnimationFrame(snow);
+  }
+  snow();
+
+  // ---------- Confetti ----------
+  const COLORS = ['#ff4fa0', '#ffd700', '#33cc33', '#3399ff', '#ff0000', '#ff9900', '#9933ff', '#ff5ca8'];
+  function explode() {
+    for (let i = 0; i < 140; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+      c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+      c.style.animationDuration = (Math.random() * 2 + 1.6) + 's';
+      c.style.animationDelay = (Math.random() * .8) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  // ---------- Open the box ----------
+  document.getElementById('boxWrap').addEventListener('click', () => {
+    explode();
+    setTimeout(explode, 300);
+
+    const lid = document.querySelector('.lid');
+    const box = document.getElementById('box');
+    const msg = document.getElementById('openMsg');
+
+    lid.style.transition = 'transform .6s, opacity .6s';
+    lid.style.transform = 'translateX(-50%) translateY(-90px) rotate(-20deg)';
+    lid.style.opacity = '0';
+
+    box.style.transition = 'opacity .5s';
+    setTimeout(() => { box.style.opacity = '0'; }, 300);
+
+    msg.style.transition = 'opacity .3s';
+    msg.style.opacity = '0';
+
+    setTimeout(() => {
+      box.style.display = 'none';
+      document.getElementById('treeArea').style.display = 'block';
+    }, 900);
+  });
+</script>
+</body>
+</html>
