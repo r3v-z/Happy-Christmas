@@ -70,83 +70,103 @@
     background: #ffd54d; border-radius: 50%;
   }
 
-  /* ---------- Tree (hidden until opened) ---------- */
+  /* ---------- Scene (hidden until opened) ---------- */
   #treeArea { display: none; }
+
   #rainbowTitle {
-    font-size: 56px; font-weight: 900;
+    font-size: 60px; font-weight: 900;
     background: linear-gradient(90deg, #ff0000, #ff9900, #ffd700, #33cc33, #3399ff, #9933ff);
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; color: transparent;
     filter: drop-shadow(0 3px 8px rgba(255,255,255,.7));
-    text-shadow: none; margin-bottom: 4px;
+    text-shadow: none; margin-bottom: 8px;
     animation: pop .6s ease-out;
   }
   @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
   .tree {
-    position: relative; width: 340px; margin: 0 auto;
+    position: relative; width: 380px; margin: 0 auto;
     animation: rise .8s ease-out;
   }
   @keyframes rise { 0% { transform: translateY(60px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
   .star {
     width: 0; height: 0; margin: 0 auto;
-    border-left: 30px solid transparent; border-right: 30px solid transparent;
-    border-bottom: 55px solid #ffd700;
+    border-left: 28px solid transparent; border-right: 28px solid transparent;
+    border-bottom: 52px solid #ffd700;
     filter: drop-shadow(0 0 12px #ffd700); animation: twinkle 1.5s infinite;
   }
   @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .6; } }
   .tier {
     width: 0; height: 0; margin: -8px auto 0;
-    border-left: 90px solid transparent; border-right: 90px solid transparent;
-    border-bottom: 110px solid #2e9e4f;
+    border-left: 80px solid transparent; border-right: 80px solid transparent;
+    border-bottom: 100px solid #2e9e4f;
   }
-  .tier.mid { border-bottom-color: #278a43; width: 0; height: 0; border-left-width: 120px; border-right-width: 120px; }
-  .tier.bottom { border-bottom-color: #1f7a38; border-left-width: 160px; border-right-width: 160px; }
-  .trunk {
-    width: 50px; height: 45px; background: #8a5a2b; margin: 0 auto; border-radius: 3px;
+  .tier.mid { border-bottom-color: #278a43; border-left-width: 105px; border-right-width: 105px; }
+  .tier.mid2 { border-bottom-color: #237f3d; border-left-width: 132px; border-right-width: 132px; }
+  .tier.bottom { border-bottom-color: #1f7a38; border-left-width: 165px; border-right-width: 165px; }
+  .trunk { width: 46px; height: 42px; background: #8a5a2b; margin: 0 auto; border-radius: 3px; }
+  .pot {
+    width: 190px; height: 54px; margin: 0 auto;
+    background: linear-gradient(#c46a2a, #9e4f1d);
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 6px 12px rgba(0,0,0,.2);
+    position: relative;
   }
-  .base {
-    width: 210px; height: 20px; background: #d9d9d9; border-radius: 6px; margin: 0 auto;
-    box-shadow: 0 4px 8px rgba(0,0,0,.15);
+  .pot::before {
+    content: ''; position: absolute; top: -6px; left: -12px; right: -12px; height: 14px;
+    background: #d1772f; border-radius: 8px;
   }
 
-  /* hanging decorations like socks */
-  .hanger { position: absolute; width: 10px; background: #fff; opacity: .8; }
+  /* colorful christmas balls */
+  .ball {
+    position: absolute; width: 30px; height: 30px; border-radius: 50%;
+    box-shadow: inset -6px -6px 10px rgba(0,0,0,.25), inset 4px 4px 6px rgba(255,255,255,.5);
+    animation: twinkle 2.2s infinite;
+  }
+  .ball::after {
+    content: ''; position: absolute; top: 3px; left: 6px; width: 7px; height: 7px;
+    background: rgba(255,255,255,.85); border-radius: 50%;
+  }
+  .ball.red { background: radial-gradient(circle at 30% 30%, #ff6b6b, #d40000); }
+  .ball.gold { background: radial-gradient(circle at 30% 30%, #ffe066, #c9a000); }
+  .ball.blue { background: radial-gradient(circle at 30% 30%, #7cc4ff, #0050c9); }
+  .ball.green { background: radial-gradient(circle at 30% 30%, #7bdc6a, #0b8a1f); }
+  .ball.pink { background: radial-gradient(circle at 30% 30%, #ff9dd0, #d4007a); }
+
+  /* ---------- Photos hanging from the text ends ---------- */
+  .photo-group { position: absolute; top: 64px; display: flex; flex-direction: column; gap: 34px; }
+  .photo-group.left { left: 12px; align-items: flex-end; }
+  .photo-group.right { right: 12px; align-items: flex-start; }
+  .thread {
+    width: 2px; height: 46px; background: #9b6b33;
+    margin: 0 auto; position: relative;
+  }
+  .thread::after {
+    content: ''; position: absolute; bottom: -10px; left: -6px; width: 14px; height: 8px;
+    background: #9b6b33; border-radius: 50%;
+  }
   .frame {
-    position: absolute; width: 62px; height: 78px; background: #fff;
-    border: 6px solid #e02474; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,.3);
-    overflow: hidden; transform-origin: top center; animation: sway 3.5s ease-in-out infinite;
+    width: 120px; height: 150px; background: #fff;
+    border: 4px solid #fff; border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.25);
+    overflow: hidden; transform-origin: top center;
+    animation: sway 3.5s ease-in-out infinite;
+    position: relative; display: flex; align-items: center; justify-content: center;
   }
   .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .frame .ph {
-    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-    font-size: 8px; color: #999; text-align: center; padding: 4px;
-  }
+  .frame .ph { font-size: 9px; color: #aaa; text-align: center; padding: 4px; }
+  .frame.tilt1 { transform: rotate(-6deg); }
+  .frame.tilt2 { transform: rotate(6deg); }
   @keyframes sway {
-    0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); }
+    0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); }
   }
-  .frame.f1 { top: 58px; left: 30px;  animation-delay: 0s; }
-  .frame.f2 { top: 58px; right: 30px; animation-delay: .5s; }
-  .frame.f3 { top: 170px; left: 45px;  animation-delay: 1s; }
-  .frame.f4 { top: 170px; right: 45px; animation-delay: 1.5s; }
-  .hanger.h1 { top: 8px;  left: 70px;  height: 60px; }
-  .hanger.h2 { top: 8px;  right: 70px; height: 60px; }
-  .hanger.h3 { top: 122px; left: 85px;  height: 55px; }
-  .hanger.h4 { top: 122px; right: 85px; height: 55px; }
-
-  .deco { font-size: 34px; position: absolute; animation: twinkle 2s infinite; }
-  .d1 { top: 120px; left: 8px; }
-  .d2 { top: 100px; right: 8px; }
-  .d3 { top: 235px; left: 30px; }
-  .d4 { top: 230px; right: 30px; }
 
   /* ---------- Confetti ---------- */
   .confetti {
     position: fixed; top: -20px; width: 12px; height: 12px; z-index: 5;
     animation: fall linear forwards; pointer-events: none;
   }
-  @keyframes fall {
-    to { transform: translateY(115vh) rotate(720deg); }
-  }
+  @keyframes fall { to { transform: translateY(115vh) rotate(720deg); } }
 </style>
 </head>
 <body>
@@ -157,47 +177,62 @@
     <div id="openMsg">click to open ✨</div>
     <div id="box">
       <div class="bow"><div class="bow-center"></div></div>
-      <div class="lid">
-        <div class="ribbon-v"></div>
-      </div>
-      <div class="bodybox">
-        <div class="ribbon-h"></div>
-      </div>
+      <div class="lid"><div class="ribbon-v"></div></div>
+      <div class="bodybox"><div class="ribbon-h"></div></div>
     </div>
   </div>
 
   <div id="treeArea">
     <div id="rainbowTitle">Merry Christmas</div>
+
+    <div class="photo-group left">
+      <div>
+        <div class="thread"></div>
+        <div class="frame tilt1"><img src="img1.jpg" alt=""><span class="ph">img1.jpg</span></div>
+      </div>
+      <div>
+        <div class="thread"></div>
+        <div class="frame tilt2"><img src="img2.jpg" alt=""><span class="ph">img2.jpg</span></div>
+      </div>
+    </div>
+
+    <div class="photo-group right">
+      <div>
+        <div class="thread"></div>
+        <div class="frame tilt2"><img src="img3.jpg" alt=""><span class="ph">img3.jpg</span></div>
+      </div>
+      <div>
+        <div class="thread"></div>
+        <div class="frame tilt1"><img src="img4.jpg" alt=""><span class="ph">img4.jpg</span></div>
+      </div>
+    </div>
+
     <div class="tree">
       <div class="star"></div>
       <div class="tier"></div>
       <div class="tier mid"></div>
+      <div class="tier mid2"></div>
       <div class="tier bottom"></div>
       <div class="trunk"></div>
-      <div class="base"></div>
+      <div class="pot"></div>
 
-      <div class="hanger h1"></div><div class="frame f1"><img src="img1.jpg" alt=""><div class="ph">add img1.jpg</div></div>
-      <div class="hanger h2"></div><div class="frame f2"><img src="img2.jpg" alt=""><div class="ph">add img2.jpg</div></div>
-      <div class="hanger h3"></div><div class="frame f3"><img src="img3.jpg" alt=""><div class="ph">add img3.jpg</div></div>
-      <div class="hanger h4"></div><div class="frame f4"><img src="img4.jpg" alt=""><div class="ph">add img4.jpg</div></div>
-
-      <span class="deco d1">🍪</span>
-      <span class="deco d2">🍭</span>
-      <span class="deco d3">🧑‍🎄</span>
-      <span class="deco d4">🎄</span>
+      <span class="ball red"  style="top:120px; left:20px;"></span>
+      <span class="ball gold" style="top:110px; right:15px;"></span>
+      <span class="ball blue" style="top:200px; left:30px;"></span>
+      <span class="ball pink" style="top:195px; right:25px;"></span>
+      <span class="ball green" style="top:270px; left:55px;"></span>
+      <span class="ball red"  style="top:265px; right:50px;"></span>
+      <span class="ball gold" style="top:340px; left:85px;"></span>
+      <span class="ball blue" style="top:340px; right:85px;"></span>
     </div>
   </div>
 </div>
 
 <script>
-  // ---------- Snowfall ----------
   const canvas = document.getElementById('snow');
   const ctx = canvas.getContext('2d');
   let W, H, flakes = [];
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
   resize();
   window.addEventListener('resize', resize);
 
@@ -228,7 +263,6 @@
   }
   snow();
 
-  // ---------- Confetti ----------
   const COLORS = ['#ff4fa0', '#ffd700', '#33cc33', '#3399ff', '#ff0000', '#ff9900', '#9933ff', '#ff5ca8'];
   function explode() {
     for (let i = 0; i < 140; i++) {
@@ -244,25 +278,22 @@
     }
   }
 
-  // ---------- Open the box ----------
   document.getElementById('boxWrap').addEventListener('click', () => {
     explode();
     setTimeout(explode, 300);
-
     const lid = document.querySelector('.lid');
     const box = document.getElementById('box');
     const msg = document.getElementById('openMsg');
-
     lid.style.transition = 'transform .6s, opacity .6s';
     lid.style.transform = 'translateX(-50%) translateY(-90px) rotate(-20deg)';
     lid.style.opacity = '0';
-
     box.style.transition = 'opacity .5s';
     setTimeout(() => { box.style.opacity = '0'; }, 300);
+    msg.style.transition = 'Here's the closing part of the script that was cut off:
 
+```js
     msg.style.transition = 'opacity .3s';
     msg.style.opacity = '0';
-
     setTimeout(() => {
       box.style.display = 'none';
       document.getElementById('treeArea').style.display = 'block';
